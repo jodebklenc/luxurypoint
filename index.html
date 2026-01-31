@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>LUXURYPOINT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',sans-serif;background:#f5f5f5;color:#111}
+
+    header{
+      position:sticky;top:0;z-index:100;
+      background:#ededed;
+      padding:18px 50px;
+      display:flex;align-items:center;justify-content:space-between
+    }
+
+    .logo{font-weight:300;letter-spacing:5px;font-size:22px}
+
+    nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:42px}
+    nav a{
+      text-decoration:none;color:#111;
+      font-size:12px;letter-spacing:2px;
+      position:relative;padding-bottom:6px
+    }
+    nav a::after{
+      content:"";position:absolute;left:0;bottom:0;
+      width:0;height:1px;background:#111;
+      transition:.35s
+    }
+    nav a:hover::after{width:100%}
+
+    .top-right{
+      display:flex;gap:22px;
+      font-size:10px;letter-spacing:2px
+    }
+
+    .dropdown{position:relative;cursor:pointer}
+    .dropdown-content{
+      display:none;position:absolute;right:0;top:22px;
+      background:#fff;padding:14px 18px;
+      box-shadow:0 15px 40px rgba(0,0,0,.12);
+      animation:fade .35s ease
+    }
+    .dropdown:hover .dropdown-content{display:block}
+
+    @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+    .hero img{width:100%;height:auto;max-height:180px;object-fit:contain;display:block}
+
+    section{padding:80px 100px}
+    h2{
+      font-size:18px;font-weight:300;
+      letter-spacing:4px;margin-bottom:60px
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:60px
+    }
+
+    .product{
+      background:#fafafa;
+      padding:30px;
+      text-align:center;
+      transition:.4s
+    }
+
+    .product:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 40px rgba(0,0,0,.08)
+    }
+
+    .product img{
+      width:100%;max-height:200px;
+      object-fit:contain;margin-bottom:25px
+    }
+
+    .price{
+      font-size:13px;font-weight:400;margin:12px 0
+    }
+
+    .buy-btn{
+      background:#111;color:#fff;border:none;
+      padding:9px 22px;
+      font-size:10px;letter-spacing:2px;
+      cursor:pointer;transition:.35s
+    }
+
+    .buy-btn:hover{background:#333}
+
+    .modal{
+      display:none;position:fixed;top:0;left:0;
+      width:100%;height:100%;
+      background:rgba(0,0,0,.55);
+      align-items:center;justify-content:center;z-index:999
+    }
+
+    .modal-content{
+      background:#fff;padding:30px;max-width:420px;
+      font-size:13px;line-height:1.6
+    }
+
+    .close{float:right;cursor:pointer}
+
+    .whatsapp-float{
+      position:fixed;bottom:20px;right:20px;
+      background:#111;color:#fff;
+      padding:14px 16px;
+      font-size:11px;letter-spacing:2px;
+      text-decoration:none;border-radius:50%;
+      box-shadow:0 15px 35px rgba(0,0,0,.25)
+    }
+
+    footer{padding:40px;text-align:center;font-size:10px;color:#777}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">LUXURYPOINT</div>
+
+  <nav>
+    <a href="#auriculares">AURICULARES</a>
+    <a href="#relojes">RELOJES</a>
+  </nav>
+
+  <div class="top-right">
+    <div class="dropdown">INFO
+      <div class="dropdown-content">
+        <p>619917088</p>
+        <p>SOLO ENTREGAS EN BAIX LLOBREGAT</p>
+        <p>LUXURYPOINT99@GMAIL.COM</p>
+      </div>
+    </div>
+    <div class="dropdown">AYUDA
+      <div class="dropdown-content">
+        <p>Contactanos por aqui para cualquier duda</p>
+        <a href="https://wa.me/34619917088" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="portada_luxurypoint.png">
+</div>
+
+<section id="auriculares">
+  <h2>AURICULARES</h2>
+  <div class="products">
+
+    <div class="product">
+      <img src="airpods_pro.jpg" alt="AirPods Pro">
+      <p>AirPods Pro</p>
+      <p class="price">29,99 €</p>
+      <button class="buy-btn" onclick="abrirModal()">COMPRAR</button>
+    </div>
+
+    <div class="product">
+      <img src="airpods_pro_2.png" alt="AirPods Pro 2">
+      <p>AirPods Pro 2</p>
+      <p class="price">34,99 €</p>
+      <button class="buy-btn" onclick="abrirModal()">COMPRAR</button>
+    </div>
+
+    <div class="product">
+      <img src="airpods_max.png" alt="AirPods Max">
+      <p>AirPods Max</p>
+      <p class="price">89,99 €</p>
+      <button class="buy-btn" onclick="abrirModal()">COMPRAR</button>
+    </div>
+
+  </div>
+</section>
+
+<section id="relojes">
+  <h2>RELOJES</h2>
+  <div class="products">
+    <div class="product">
+      <img src="gshock_negro.jpg" alt="Reloj G-Shock">
+      <p>Reloj G-Shock</p>
+      <p class="price">29,99 €</p>
+      <button class="buy-btn" onclick="abrirModal()">COMPRAR</button>
+    </div>
+  </div>
+</section>
+
+<div id="modalComprar" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="cerrarModal()">&times;</span>
+    <p>Mandanos un mensaje al whatsapp de LUXURYPOINT que esta en la parte derecha de la pantalla. Uno de nuestros trabajadores te atenderá con gusto para explicarte como comprar nuestros productos. Gracias.</p>
+  </div>
+</div>
+
+<a class="whatsapp-float" href="https://wa.me/34619917088" target="_blank">WA</a>
+
+<script>
+function abrirModal(){document.getElementById('modalComprar').style.display='flex'}
+function cerrarModal(){document.getElementById('modalComprar').style.display='none'}
+</script>
+
+<footer>© LUXURYPOINT</footer>
+</body>
+</html>
